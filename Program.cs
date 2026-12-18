@@ -1,16 +1,21 @@
 using System;
 using System.Collections.Generic;
 
-class ListProcessor 
+public class Program
 {
-    public static void RemoveEvens(List<int> numbers) 
+    public static void Main()
     {
-        foreach (int num in numbers) 
+        // Bug 1: foreach + Remove -> throws InvalidOperationException
+        var numbers = new List<int> { 1, 2, 3, 4, 5, 6 };
+
+        Console.WriteLine("Removing even numbers with foreach...");
+        foreach (var n in numbers)
         {
-            if (num % 2 == 0) 
+            if (n % 2 == 0)
             {
-                numbers.Remove(num);
+                numbers.Remove(n); // modifies the collection while it is being enumerated
             }
         }
+        Console.WriteLine("Done: " + string.Join(", ", numbers)); // never reached
     }
 }
